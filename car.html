@@ -38,9 +38,13 @@ h2{font-size:1.15rem;margin:24px 0 10px;padding-bottom:6px;border-bottom:2px sol
 <main id="main"></main>
 <script>
 var D=[
-["亞洲",[
+["亞太",[
 ["🇯🇵","日本",[["Toyota","豐田","#eb0a1e"],["Honda","本田","#cc0000"],["Nissan","日產","#c3002f"],["Mazda","馬自達","#101010"],["Subaru","速霸陸","#0033a0"],["Suzuki","鈴木","#e30613"],["Mitsubishi","三菱","#e60012"],["Lexus","凌志","#555"],["Daihatsu","大發","#d2232a"],["Infiniti","英菲尼迪","#444"]]],
 ["🇰🇷","南韓",[["Hyundai","現代","#002c5f"],["Kia","起亞","#c21a2b"],["Genesis","捷尼賽思","#6b5a45"],["KGM","KGM（雙龍）","#1b3a6b"]]],
+["🇮🇳","印度",[["Tata","塔塔","#1d4e89"],["Mahindra","馬恆達","#c8102e"]]],
+["🇹🇼","台灣",[["Foxtron","鴻華先進","#c8102e"],["Luxgen","納智捷（舊品牌）","#7a1f2b"]]],
+["🇻🇳","越南",[["VinFast","VinFast（越南電動車）","#1e4fa3"]]]]],
+["中國",[
 ["🇨🇳","比亞迪 BYD",[["BYD","比亞迪","#c8102e"],["Denza","騰勢","#333"],["Yangwang","仰望","#111"],["Fangchengbao","方程豹","#c8102e"]]],
 ["🇨🇳","吉利 Geely",[["Geely","吉利","#1e5aa8"],["Zeekr","極氪","#222"],["Lynk & Co","領克","#1e5aa8"],["Galaxy","吉利銀河","#0aa5b3"]]],
 ["🇨🇳","奇瑞 Chery",[["Chery","奇瑞","#b91c1c"],["Exeed","星途","#555"],["Jetour","捷途","#e8590c"],["Luxeed","智界（華為合作）","#c8102e"]]],
@@ -54,10 +58,10 @@ var D=[
 ["🇨🇳","一汽 FAW",[["Hongqi","紅旗","#a1161a"],["Bestune","奔騰","#1e3a8a"]]],
 ["🇨🇳","江淮 JAC",[["Maextro","尊界（華為合作）","#4a1c40"]]],
 ["🇨🇳","賽力斯 Seres",[["AITO","問界（華為合作）","#c8102e"]]],
-["🇨🇳","新勢力車廠",[["NIO","蔚來","#0aa5b3"],["XPeng","小鵬","#1f7a5a"],["Li Auto","理想","#3b4a6b"],["Xiaomi","小米汽車","#ff6900"],["Leapmotor","零跑","#1f7a5a"]]],
-["🇮🇳","印度",[["Tata","塔塔","#1d4e89"],["Mahindra","馬恆達","#c8102e"]]],
-["🇹🇼","台灣",[["Foxtron","鴻華先進","#c8102e"],["Luxgen","納智捷（舊品牌）","#7a1f2b"]]],
-["🇻🇳","越南",[["VinFast","VinFast（越南電動車）","#1e4fa3"]]]]],
+["🇨🇳","新勢力車廠",[["NIO","蔚來","#0aa5b3"],["XPeng","小鵬","#1f7a5a"],["Li Auto","理想","#3b4a6b"],["Xiaomi","小米汽車","#ff6900"],["Leapmotor","零跑","#1f7a5a"]]]
+]],
+["北美",[
+["🇺🇸","美國",[["Ford","福特","#003478"],["Chevrolet","雪佛蘭","#c9a227"],["Cadillac","凱迪拉克","#6b1d2a"],["Jeep","吉普","#3b5b2e"],["Tesla","特斯拉","#e31937"],["Dodge","道奇","#b91c1c"],["Lincoln","林肯","#444"],["GMC","GMC","#b91c1c"],["Chrysler","克萊斯勒","#1e3a8a"],["Rivian","Rivian","#d4a000"]]]]],
 ["歐洲",[
 ["🇩🇪","德國",[["Volkswagen","福斯","#001e50"],["BMW","寶馬","#1c69d4"],["Mercedes-Benz","賓士","#333"],["Audi","奧迪","#bb0a30"],["Porsche","保時捷","#9c1c1c"],["Opel","歐寶","#d4a000"],["Smart","Smart","#2a6f4e"]]],
 ["🇫🇷","法國",[["Renault","雷諾","#c99a00"],["Peugeot","標緻","#1e3a8a"],["Citroën","雪鐵龍","#b91c1c"],["DS","DS","#333"],["Bugatti","布加迪","#a5192a"],["Alpine","Alpine","#0b5fa5"]]],
@@ -67,9 +71,7 @@ var D=[
 ["🇨🇿","捷克",[["Škoda","斯柯達","#2e7d32"]]],
 ["🇪🇸","西班牙",[["SEAT","西雅特","#c8102e"],["Cupra","Cupra","#8a5a3c"]]],
 ["🇷🇴","羅馬尼亞",[["Dacia","達契亞","#1e5aa8"]]],
-["🇭🇷","克羅埃西亞",[["Rimac","銳馬克","#e11d2e"]]]]],
-["北美洲",[
-["🇺🇸","美國",[["Ford","福特","#003478"],["Chevrolet","雪佛蘭","#c9a227"],["Cadillac","凱迪拉克","#6b1d2a"],["Jeep","吉普","#3b5b2e"],["Tesla","特斯拉","#e31937"],["Dodge","道奇","#b91c1c"],["Lincoln","林肯","#444"],["GMC","GMC","#b91c1c"],["Chrysler","克萊斯勒","#1e3a8a"],["Rivian","Rivian","#d4a000"]]]]]
+["🇭🇷","克羅埃西亞",[["Rimac","銳馬克","#e11d2e"]]]]]
 ];
 var cur="全部",q="";
 var bar=document.getElementById("bar"),main=document.getElementById("main");
