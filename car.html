@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>全世界汽車品牌圖文對照</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--tx:#1a1d23;--mut:#6b7280;--bd:#e3e6eb;--ac:#2563eb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111317;--card:#1a1d23;--tx:#eceef2;--mut:#9aa1ad;--bd:#2c313a;--ac:#60a5fa;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111317;--card:#1a1d23;--tx:#eceef2;--mut:#9aa1ad;--bd:#2c313a;--ac:#60a5fa;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.5}
+header{max-width:1100px;margin:0 auto;padding:24px 16px 8px}
+h1{margin:0 0 4px;font-size:1.6rem}
+p.sub{margin:0;color:var(--mut);font-size:.9rem}
+.bar{max-width:1100px;margin:0 auto;padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar button,.bar input{font:inherit;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:999px;padding:6px 14px}
+.bar button{cursor:pointer}
+.bar button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.bar input{flex:1;min-width:140px;max-width:240px}
+main{max-width:1100px;margin:0 auto;padding:0 16px 40px}
+h2{font-size:1.15rem;margin:24px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--ac)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 14px}
+.ct{display:flex;align-items:center;gap:8px;font-weight:600;margin-bottom:8px}
+.fl{font-size:1.6rem;line-height:1}
+.ct small{color:var(--mut);font-weight:400}
+.brands{display:flex;flex-wrap:wrap;gap:6px}
+.b{display:flex;align-items:center;gap:6px;border:1px solid var(--bd);border-radius:8px;padding:4px 8px 4px 4px;font-size:.85rem}
+.m{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:.8rem;flex:none}
+.b i{font-style:normal;color:var(--mut);font-size:.78rem}
+.empty{color:var(--mut);padding:20px 0}
+</style>
+</head>
+<body>
+<header><h1>🚗 全世界汽車品牌圖文對照</h1><p class="sub">依大陸與國家分類，國旗＋品牌原文＋中文名稱</p></header>
+<div class="bar" id="bar"></div>
+<main id="main"></main>
+<script>
+var D=[
+["亞洲",[
+["🇯🇵","日本",[["Toyota","豐田","#eb0a1e"],["Honda","本田","#cc0000"],["Nissan","日產","#c3002f"],["Mazda","馬自達","#101010"],["Subaru","速霸陸","#0033a0"],["Suzuki","鈴木","#e30613"],["Mitsubishi","三菱","#e60012"],["Lexus","凌志","#555"],["Daihatsu","大發","#d2232a"],["Infiniti","英菲尼迪","#444"]]],
+["🇰🇷","南韓",[["Hyundai","現代","#002c5f"],["Kia","起亞","#c21a2b"],["Genesis","捷尼賽思","#6b5a45"],["KGM","KGM（雙龍）","#1b3a6b"]]],
+["🇨🇳","中國",[["BYD","比亞迪","#c8102e"],["Geely","吉利","#1e5aa8"],["Chery","奇瑞","#b91c1c"],["Great Wall","長城","#8a1c1c"],["NIO","蔚來","#0aa5b3"],["XPeng","小鵬","#1f7a5a"],["Li Auto","理想","#3b4a6b"],["Hongqi","紅旗","#a1161a"],["MG","名爵","#c8102e"],["Zeekr","極氪","#222"]]],
+["🇮🇳","印度",[["Tata","塔塔","#1d4e89"],["Mahindra","馬恆達","#c8102e"]]],
+["🇹🇼","台灣",[["Foxtron","鴻華先進","#c8102e"],["Luxgen","納智捷（舊品牌）","#7a1f2b"]]],
+["🇻🇳","越南",[["VinFast","VinFast（越南電動車）","#1e4fa3"]]]]],
+["歐洲",[
+["🇩🇪","德國",[["Volkswagen","福斯","#001e50"],["BMW","寶馬","#1c69d4"],["Mercedes-Benz","賓士","#333"],["Audi","奧迪","#bb0a30"],["Porsche","保時捷","#9c1c1c"],["Opel","歐寶","#d4a000"],["Smart","Smart","#2a6f4e"]]],
+["🇫🇷","法國",[["Renault","雷諾","#c99a00"],["Peugeot","標緻","#1e3a8a"],["Citroën","雪鐵龍","#b91c1c"],["DS","DS","#333"],["Bugatti","布加迪","#a5192a"],["Alpine","Alpine","#0b5fa5"]]],
+["🇮🇹","義大利",[["Ferrari","法拉利","#d40000"],["Lamborghini","藍寶堅尼","#b8860b"],["Maserati","瑪莎拉蒂","#14315c"],["Alfa Romeo","愛快羅密歐","#8b1a1a"],["Fiat","飛雅特","#9b1b30"],["Pagani","帕加尼","#444"]]],
+["🇬🇧","英國",[["Rolls-Royce","勞斯萊斯","#4a1c40"],["Bentley","賓利","#1f4d2b"],["Aston Martin","奧斯頓·馬丁","#00665e"],["McLaren","邁凱倫","#e8590c"],["Jaguar","捷豹","#222"],["Land Rover","荒原路華","#0a5c36"],["MINI","MINI","#333"],["Lotus","蓮花","#0b6b3a"]]],
+["🇸🇪","瑞典",[["Volvo","富豪","#1b365d"],["Polestar","極星","#555"],["Koenigsegg","柯尼賽格","#c8102e"]]],
+["🇨🇿","捷克",[["Škoda","斯柯達","#2e7d32"]]],
+["🇪🇸","西班牙",[["SEAT","西雅特","#c8102e"],["Cupra","Cupra","#8a5a3c"]]],
+["🇷🇴","羅馬尼亞",[["Dacia","達契亞","#1e5aa8"]]],
+["🇭🇷","克羅埃西亞",[["Rimac","銳馬克","#e11d2e"]]]]],
+["北美洲",[
+["🇺🇸","美國",[["Ford","福特","#003478"],["Chevrolet","雪佛蘭","#c9a227"],["Cadillac","凱迪拉克","#6b1d2a"],["Jeep","吉普","#3b5b2e"],["Tesla","特斯拉","#e31937"],["Dodge","道奇","#b91c1c"],["Lincoln","林肯","#444"],["GMC","GMC","#b91c1c"],["Chrysler","克萊斯勒","#1e3a8a"],["Rivian","Rivian","#d4a000"]]]]]
+];
+var cur="全部",q="";
+var bar=document.getElementById("bar"),main=document.getElementById("main");
+function esc(s){return s.replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
+function drawBar(){
+  var h=["全部"].concat(D.map(function(x){return x[0]})).map(function(n){return '<button class="'+(n===cur?"on":"")+'" data-c="'+n+'">'+n+'</button>'}).join("");
+  bar.innerHTML=h+'<input id="q" placeholder="搜尋品牌或國家…" value="'+esc(q)+'">';
+  bar.querySelectorAll("button").forEach(function(b){b.onclick=function(){cur=b.dataset.c;drawBar();draw()}});
+  var i=document.getElementById("q");i.oninput=function(){q=i.value;draw()};
+  if(q){i.focus();i.setSelectionRange(q.length,q.length)}
+}
+function draw(){
+  var out="",k=q.trim().toLowerCase();
+  D.forEach(function(c){
+    if(cur!=="全部"&&cur!==c[0])return;
+    var cards="";
+    c[1].forEach(function(n){
+      var bs=n[2].filter(function(b){return !k||(n[1]+b[0]+b[1]).toLowerCase().indexOf(k)>-1});
+      if(!bs.length)return;
+      cards+='<div class="card"><div class="ct"><span class="fl">'+n[0]+'</span>'+n[1]+' <small>'+bs.length+' 個品牌</small></div><div class="brands">'+
+        bs.map(function(b){return '<div class="b"><span class="m" style="background:'+b[2]+'">'+esc(b[0].charAt(0))+'</span>'+esc(b[0])+' <i>'+esc(b[1])+'</i></div>'}).join("")+'</div></div>';
+    });
+    if(cards)out+='<h2>'+c[0]+'</h2><div class="grid">'+cards+'</div>';
+  });
+  main.innerHTML=out||'<div class="empty">找不到符合的品牌。</div>';
+}
+drawBar();draw();
+</script>
+</body>
+</html>
